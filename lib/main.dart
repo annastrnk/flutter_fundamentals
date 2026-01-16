@@ -1,66 +1,113 @@
-import 'package:flutter/material.dart';
+import 'package:flutter_fundamentals/models/book.dart';
+import 'package:flutter_fundamentals/models/library.dart';
 
 void main() {
-  runApp(const MyApp());
-}
+  print('\n--- START ---');
 
-class Person {
-  String _firstName;
-  String _lastName;
+  final hobbit = Book(author: 'J.R.R. Tolkien', title: 'The Hobbit', pages: 310);
 
-   Person({
-    required String firstName,
-    required String lastName,
-  })  : _firstName = firstName,
-        _lastName = lastName;
+  final orwell = Book(
+    author: 'George Orwell',
+    title: '1984',
+    pages: 328,
+    description: 'Dystopian novel',
+  );
 
+  final harryPotter = Book(
+    author: 'J. K. Rowling',
+    title: 'Harry Potter and the Philosopher’s Stone',
+    pages: 223,
+    description: 'Fantasy novel about a young wizard.',
+  );
 
-  String get fullName => '$_firstName $_lastName';
+  final toreadors = Book(
+    author: 'Vsevolod Nestaiko',
+    title: 'Toreadors from Vasiukivka',
+    pages: 320,
+    description: 'Ukrainian children\'s adventure novel.',
+  );
 
-  set firstName(String value) {
-    _firstName = value;
+  final ove = Book(
+    author: 'Fredrik Backman',
+    title: 'A Man Called Ove',
+    pages: 337,
+    description: 'A novel about life, loss, and unexpected friendship.',
+  );
+
+  final data = {'author': 'Frank Herbert', 'title': 'Dune', 'pages': 412};
+  
+  // factory
+  final bookFromMap = Book.fromMap(data);
+  print(bookFromMap.summary);
+
+  // add tags
+  hobbit.addTag('Fantasy');
+  hobbit.addTag(' classic ');
+  hobbit.addTag('fantasy'); 
+
+  orwell.addTag('Dystopia');
+  orwell.addTag('classic');
+
+  harryPotter.addTag('fantasy');
+  harryPotter.addTag('magic');
+  harryPotter.addTag('classic');
+
+  toreadors.addTag('children');
+  toreadors.addTag('adventure');
+  toreadors.addTag('Ukrainian');
+
+  ove.addTag('drama');
+  ove.addTag('fiction');
+  ove.addTag('modern');
+
+  print('\n--- BOOK TAGS ---');
+  print(hobbit.summary);
+  print(hobbit.tags);
+
+  print(orwell.summary);
+  print(orwell.tags);
+
+  print('\n--- MARK AS READ ---');
+  print('Before: ${hobbit.isRead}');
+  hobbit.markAsRead();
+  orwell.markAsRead();
+  harryPotter.markAsRead();
+  print('After: ${hobbit.isRead}');
+
+  final library = Library();
+
+  // add books to library
+  library.addBook(hobbit);
+  library.addBook(orwell);
+  library.addBook(harryPotter);
+  library.addBook(toreadors);
+  library.addBook(ove);
+
+  print('\n--- ALL BOOKS IN LIBRARY ---');
+  for (final book in library.allBooks) {
+    print(book.summary);
   }
 
-  set lastName(String value) {
-    _lastName = value;
+  library.removeBook(hobbit);
+
+  print('\n--- AFTER REMOVING ONE BOOK ---');
+  for (final book in library.allBooks) {
+    print(book.summary);
   }
-}
+  print('\n--- READ BOKS ---');
 
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-   final person = Person(
-      firstName: 'Anna',
-      lastName: 'Starenka',
-    );
-
-    return MaterialApp(
-      home: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color.fromARGB(255, 22, 101, 48),
-                Color.fromARGB(255, 36, 195, 87),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-          ),
-          child: Center(
-            child: Text(
-              person.fullName,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 28,
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
+  final read = library.readBooks();
+  for (final book in read) {
+    print(book.summary);
   }
+
+  print('\n--- FILTER BY TAG (CLASSIC) ---');
+  final classicFilter = library.tagFilter('Classic');
+  final classicBooks = library.allBooks.where(classicFilter).toList();
+
+  for (var book in classicBooks) {
+    print(book.summary);
+  }
+
+  print('\n--- END ---');
 }
