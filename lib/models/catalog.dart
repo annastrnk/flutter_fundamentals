@@ -2,17 +2,13 @@ import 'package:flutter_fundamentals/data/mock_data.dart';
 import 'package:flutter_fundamentals/logger_mixin.dart';
 import 'package:flutter_fundamentals/models/book.dart';
 
-class Library with LoggerMixin {
-
+class Catalog with LoggerMixin {
   final List<Book> _books;
   final Map<String, List<Book>> _byTag;
   final Set<String> _allTags;
 
-  Library() : _books = [], _byTag = {}, _allTags = {};
-  Library.withInitialData() 
-      : _books = [], 
-        _byTag = {}, 
-        _allTags = {} {
+  Catalog() : _books = [], _byTag = {}, _allTags = {};
+  Catalog.withInitialData() : _books = [], _byTag = {}, _allTags = {} {
     for (var book in getInitialBooks()) {
       addBook(book);
     }
@@ -43,12 +39,11 @@ class Library with LoggerMixin {
   }
 
   List<Book> get allBooks => List.unmodifiable(_books);
+  List<String> get uniqueTags => _allTags.toList();
+  List<Book> get readBooks => _books.where((book) => book.isRead).toList();
 
-List<String> get uniqueTags => _allTags.toList();
-
-  List<Book> readBooks() {
-    return _books.where((book) => book.isRead).toList();
-  }
+  List<Book> get userLibrary =>
+      _books.where((book) => book.isInLibrary).toList();
 
   bool Function(Book) tagFilter(String tag) {
     final normalized = tag.trim().toLowerCase();

@@ -15,24 +15,44 @@ class AppDrawer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Drawer(
-      backgroundColor: Color(0xffE8E8E8),
       child: ListView(
         children: [
-          const DrawerHeader(child: Center(child: Text('Book tags', style: TextStyle(fontSize: 26)))),
+          DrawerHeader(
+            child: Center(
+              child: Text(
+                'Book tags',
+                style: Theme.of(context).textTheme.titleLarge,
+              ),
+            ),
+          ),
           ListTile(
             leading: const Icon(Icons.all_inclusive),
-            title: const Text('All Tags'),
+            title: Text(
+              'All Tags',
+              style: TextStyle(
+                fontWeight: selectedTag == null
+                    ? FontWeight.bold
+                    : FontWeight.normal,
+                fontSize: Theme.of(context).textTheme.bodyMedium?.fontSize,
+              ),
+            ),
             selected: selectedTag == null,
-            selectedColor: const Color(0xff355834),
+            selectedColor: Theme.of(context).colorScheme.primary,
             onTap: () => onTapTag('All'),
           ),
           const Divider(),
           ...tags.map(
             (tag) => ListTile(
               leading: const Icon(Icons.tag),
-              title: Text(tag),
+              title: Text(
+                tag,
+                style: TextStyle(
+                  fontWeight: tag == selectedTag
+                      ? FontWeight.bold
+                      : FontWeight.normal,
+                ),
+              ),
               selected: tag == selectedTag,
-              selectedColor: Color(0xff355834),
               onTap: () => onTapTag(tag),
             ),
           ),

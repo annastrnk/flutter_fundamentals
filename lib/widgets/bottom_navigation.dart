@@ -12,12 +12,11 @@ class BottomNavigation extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
-      backgroundColor: Color(0xffE8E8E8),
       currentIndex: currentIndex,
       onTap: onTap,
       type: BottomNavigationBarType.fixed,
-      selectedItemColor: Color(0xff355834),
-      unselectedItemColor: const Color.fromARGB(128, 0, 0, 0),
+      selectedItemColor: Theme.of(context).primaryColor,
+      unselectedItemColor: Theme.of(context).dividerColor,
       selectedFontSize: 14,
       unselectedFontSize: 12,
       selectedIconTheme: const IconThemeData(size: 28),
