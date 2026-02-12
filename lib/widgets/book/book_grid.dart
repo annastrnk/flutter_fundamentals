@@ -6,17 +6,12 @@ class BookGrid extends StatelessWidget {
   const BookGrid({
     super.key,
     required this.books,
-    required this.onAction,
-    required this.markAsRead,
     this.isLibraryScreen = false,
-    this.isReadScreen = false,
   });
 
   final List<Book> books;
-  final void Function(Book book) onAction;
-  final void Function(Book book) markAsRead;
   final bool isLibraryScreen;
-  final bool isReadScreen;
+
 
   @override
   Widget build(BuildContext context) {
@@ -46,8 +41,6 @@ class BookGrid extends StatelessWidget {
         final book = books[index];
         return BookCard(
           book: book,
-          onAction: onAction,
-          markAsRead: markAsRead,
           isLibraryScreen: isLibraryScreen,
         );
       },

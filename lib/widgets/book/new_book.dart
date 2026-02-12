@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundamentals/models/book.dart';
+import 'package:flutter_fundamentals/providers/book_library_provider.dart';
 import 'package:flutter_fundamentals/widgets/book/book_tags_input.dart';
+import 'package:provider/provider.dart';
 
 class NewBook extends StatefulWidget {
-  const NewBook({super.key, required this.onAddBook});
-
-  final void Function(Book book) onAddBook;
+  const NewBook({super.key});
 
   @override
   State<NewBook> createState() => _NewBookState();
@@ -17,7 +17,7 @@ class _NewBookState extends State<NewBook> {
   String _title = '';
   String _author = '';
   int _pages = 0;
-  String _description ='';
+  String _description = '';
   String _imageUrl = '';
   Set<String> _tags = {};
 
@@ -43,7 +43,7 @@ class _NewBookState extends State<NewBook> {
         tags: _tags,
       );
 
-      widget.onAddBook(newBook);
+      Provider.of<BookLibraryProvider>(context, listen: false).addBook(newBook);
       Navigator.pop(context);
     }
   }
@@ -102,7 +102,9 @@ class _NewBookState extends State<NewBook> {
               ),
               const SizedBox(height: 16),
               TextFormField(
-                decoration: InputDecoration(label: Text('Image URL (optional)')),
+                decoration: InputDecoration(
+                  label: Text('Image URL (optional)'),
+                ),
                 validator: (value) {
                   return null;
                 },
@@ -118,7 +120,7 @@ class _NewBookState extends State<NewBook> {
               TextFormField(
                 decoration: const InputDecoration(label: Text('Description')),
                 maxLines: 3,
-                  validator: (value) {
+                validator: (value) {
                   if (value == null ||
                       value.trim().isEmpty ||
                       value.trim().length < 10) {

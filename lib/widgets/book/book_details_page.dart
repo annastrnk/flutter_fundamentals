@@ -1,16 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundamentals/extensions/context_extensions.dart';
 import 'package:flutter_fundamentals/models/book.dart';
+import 'package:flutter_fundamentals/providers/book_library_provider.dart';
+import 'package:provider/provider.dart';
 
 class BookDetailsPage extends StatelessWidget {
-  const BookDetailsPage({
-    super.key,
-    required this.book,
-    required this.markAsRead,
-  });
+  const BookDetailsPage({super.key, required this.book});
 
   final Book book;
-
-  final void Function(Book book) markAsRead;
 
   @override
   Widget build(BuildContext context) {
@@ -43,14 +40,17 @@ class BookDetailsPage extends StatelessWidget {
                             children: [
                               Text(
                                 book.author,
-                                style: Theme.of(context).textTheme.titleMedium
+                                style: Theme.of(context).textTheme.titleMedium,
                               ),
                               const SizedBox(height: 10),
                               Text(
                                 'Tags: ${book.tags.join(', ')}',
-                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                                  color: Theme.of(context).colorScheme.onSecondaryFixedVariant
-                                )
+                                style: Theme.of(context).textTheme.bodyMedium
+                                    ?.copyWith(
+                                      color: Theme.of(
+                                        context,
+                                      ).colorScheme.onSecondaryFixedVariant,
+                                    ),
                               ),
                             ],
                           ),
@@ -58,19 +58,40 @@ class BookDetailsPage extends StatelessWidget {
                         ElevatedButton.icon(
                           onPressed: book.isRead
                               ? null
-                              : () => markAsRead(book),
+                              : () {
+                                  Provider.of<BookLibraryProvider>(
+                                    context,
+                                    listen: false,
+                                  ).addToRead(book);
+                                  Navigator.pop(context);
+                                  context.showMessage(
+                                    message: book.isRead
+                                        ? 'Marked as read'
+                                        : 'Marked as unread',
+                                    onUndo: () =>
+                                        Provider.of<BookLibraryProvider>(
+                                          context,
+                                          listen: false,
+                                        ).addToRead(book),
+                                        
+                                  );
+                                },
                           label: Text(
                             book.isRead ? 'Already Read' : 'Mark as Read',
                             style: Theme.of(context).textTheme.labelLarge
                                 ?.copyWith(
-                                  color: book.isRead ? Theme.of(context).colorScheme.outline : null,
+                                  color: book.isRead
+                                      ? Theme.of(context).colorScheme.outline
+                                      : null,
                                 ),
                           ),
                           icon: Icon(
                             book.isRead ? Icons.check : Icons.auto_stories,
                           ),
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: book.isRead ? Theme.of(context).colorScheme.outline: null,
+                            backgroundColor: book.isRead
+                                ? Theme.of(context).colorScheme.outline
+                                : null,
                           ),
                         ),
                       ],

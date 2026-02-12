@@ -39,6 +39,10 @@ class Catalog with LoggerMixin {
   }
 
   List<Book> get allBooks => List.unmodifiable(_books);
+  List<Book> getBooksByTag(String tag) {
+    return _byTag[tag] ?? [];
+  }
+
   List<String> get uniqueTags => _allTags.toList();
   List<Book> get readBooks => _books.where((book) => book.isRead).toList();
 

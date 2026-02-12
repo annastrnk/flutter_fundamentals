@@ -1,40 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundamentals/extensions/context_extensions.dart';
+import 'package:flutter_fundamentals/providers/book_library_provider.dart';
 import 'package:flutter_fundamentals/widgets/book/book_details_page.dart';
 import 'package:flutter_fundamentals/models/book.dart';
+import 'package:provider/provider.dart';
 
 class BookCard extends StatelessWidget {
-  const BookCard({
-    super.key,
-    required this.book,
-    this.isLibraryScreen = false,
-    required this.onAction,
-    required this.markAsRead,
-  });
+  const BookCard({super.key, required this.book, this.isLibraryScreen = false});
 
   final Book book;
   final bool isLibraryScreen;
-  final void Function(Book book) onAction;
-  final void Function(Book book) markAsRead;
-
-  Widget _buildButton() {
-    if (book.isRead) {
-      return Icon(Icons.stars, color: Color(0xff355834));
-    }
-
-    if (isLibraryScreen) {
-      return IconButton(
-        onPressed: () => onAction(book),
-        icon: Icon(Icons.delete),
-        color: Color(0xff355834),
-      );
-    }
-
-    return IconButton(
-      onPressed: () => onAction(book),
-      icon: Icon(book.isInLibrary ? Icons.favorite : Icons.favorite_outline),
-      color: Color(0xff355834),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,8 +22,7 @@ class BookCard extends StatelessWidget {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (context) =>
-                      BookDetailsPage(book: book, markAsRead: markAsRead),
+                  builder: (context) => BookDetailsPage(book: book),
                 ),
               );
             },
@@ -85,7 +59,7 @@ class BookCard extends StatelessWidget {
                       ),
                       Text(
                         book.author,
-                        style: Theme.of(context).textTheme.bodySmall
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
                   ),
@@ -110,7 +84,47 @@ class BookCard extends StatelessWidget {
                     ),
                   ],
                 ),
-                child: _buildButton(),
+                child: Consumer<BookLibraryProvider>(
+                  builder: (context, library, child) {
+                    if (book.isRead) {
+                      return Icon(Icons.stars, color: Color(0xff355834));
+                    }
+
+                    if (isLibraryScreen) {
+                      return IconButton(
+                        onPressed: () {
+                          library.addToLibrary(book);
+                          context.showMessage(
+                            message: book.isInLibrary
+                                ? 'Added to library'
+                                : 'Removed from library',
+                            onUndo: () => library.addToLibrary(book),
+                          );
+                        },
+                        icon: Icon(Icons.delete),
+                        color: Color(0xff355834),
+                      );
+                    }
+
+                    return IconButton(
+                      onPressed: () {
+                        library.addToLibrary(book);
+                        context.showMessage(
+                          message: book.isInLibrary
+                              ? 'Added to library'
+                              : 'Removed from library',
+                          onUndo: () => library.addToLibrary(book),
+                        );
+                      },
+                      icon: Icon(
+                        book.isInLibrary
+                            ? Icons.favorite
+                            : Icons.favorite_outline,
+                      ),
+                      color: Color(0xff355834),
+                    );
+                  },
+                ),
               ),
             ),
           ),

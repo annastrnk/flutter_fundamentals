@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_fundamentals/models/book.dart';
+import 'package:flutter_fundamentals/providers/book_library_provider.dart';
 import 'package:flutter_fundamentals/widgets/book/book_grid.dart';
+import 'package:provider/provider.dart';
 
 class ReadScreen extends StatelessWidget {
-  const ReadScreen({
-    super.key,
-    required this.books,
-    required this.addToRead,
-    required this.markAsRead,
-  });
-  final List<Book> books;
-  final void Function(Book book) addToRead;
-  final void Function(Book book) markAsRead;
+  const ReadScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BookGrid(books: books, onAction: markAsRead, markAsRead: markAsRead);
+    return Consumer<BookLibraryProvider>(
+      builder: (context, library, child) {
+        return BookGrid(books: library.readBooks);
+      },
+    );
   }
 }
