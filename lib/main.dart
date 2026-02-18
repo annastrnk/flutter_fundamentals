@@ -1,66 +1,58 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_fundamentals/cubits/favorites_cubit.dart';
+import 'package:flutter_fundamentals/cubits/filrers_cubit/filters_cubit.dart';
+import 'package:flutter_fundamentals/cubits/nav_cubit.dart';
+import 'package:flutter_fundamentals/cubits/theme_cubit/theme_cubit.dart';
+import 'package:flutter_fundamentals/cubits/theme_cubit/theme_state.dart';
+import 'package:flutter_fundamentals/services/meals_api.dart';
+import 'package:flutter_fundamentals/theme/app_themes.dart';
+import 'package:flutter_fundamentals/screens/tabs.dart';
 
-void main() {
-  runApp(const MyApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  final themeCubit = ThemeCubit();
+  await themeCubit.loadTheme();
+
+  MealsApi().fetchAndLogFirstMeal();
+
+  runApp(
+    MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => themeCubit),
+        BlocProvider(create: (context) => FavoritesCubit()),
+        BlocProvider(create: (context) => NavCubit()),
+        BlocProvider(create: (context) => FiltersCubit()),
+      ],
+      child: const MeaslsApp(),
+    ),
+  );
 }
 
-class Person {
-  String _firstName;
-  String _lastName;
-
-   Person({
-    required String firstName,
-    required String lastName,
-  })  : _firstName = firstName,
-        _lastName = lastName;
-
-
-  String get fullName => '$_firstName $_lastName';
-
-  set firstName(String value) {
-    _firstName = value;
-  }
-
-  set lastName(String value) {
-    _lastName = value;
-  }
-}
-
-
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class MeaslsApp extends StatelessWidget {
+  const MeaslsApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-   final person = Person(
-      firstName: 'Anna',
-      lastName: 'Starenka',
-    );
-
-    return MaterialApp(
-      home: Scaffold(
-        body: Container(
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [
-                Color.fromARGB(255, 22, 101, 48),
-                Color.fromARGB(255, 36, 195, 87),
-              ],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+    return BlocBuilder<ThemeCubit, ThemeState>(
+      builder: (context, themeMode) {
+        if (themeMode.isLoading) {
+          return const MaterialApp(
+            home: Scaffold(
+              body: Center(
+                child: CircularProgressIndicator(),
+              )
             ),
-          ),
-          child: Center(
-            child: Text(
-              person.fullName,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 28,
-              ),
-            ),
-          ),
-        ),
-      ),
+          );
+        }
+        return MaterialApp(
+          theme: AppThemes.lightTheme,
+          darkTheme: AppThemes.darkTheme,
+          themeMode: themeMode.themeMode,
+          home: const TabsScreen(),
+        );
+      },
     );
   }
 }
