@@ -38,6 +38,6 @@ class Meal {
     );
   }
 
-  String get imageUrl => 
-    'https://annastarenka-nextjs-demo-users-image.s3.amazonaws.com/$image';
+  // String get imageUrl => 
+  //   'https://annastarenka-nextjs-demo-users-image.s3.amazonaws.com/$image';
 }

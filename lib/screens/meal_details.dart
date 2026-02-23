@@ -37,7 +37,7 @@ class MealDetailsScreen extends StatelessWidget {
             Hero(
               tag: meal.id,
               child: Image.network(
-                meal.imageUrl,
+                meal.image,
                 width: double.infinity,
                 height: 300,
                 fit: BoxFit.cover,
