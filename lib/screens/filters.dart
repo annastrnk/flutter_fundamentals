@@ -4,16 +4,9 @@ import 'package:flutter_fundamentals/cubits/filrers_cubit/filters_cubit.dart';
 import 'package:flutter_fundamentals/cubits/filrers_cubit/filters_state.dart';
 import 'package:flutter_fundamentals/widgets/filter_switch.dart';
 
-class FiltersScreen extends StatefulWidget {
+class FiltersScreen extends StatelessWidget {
   const FiltersScreen({super.key});
 
-  @override
-  State<FiltersScreen> createState() {
-    return _FiltersScreenState();
-  }
-}
-
-class _FiltersScreenState extends State<FiltersScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(

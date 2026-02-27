@@ -1,23 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fundamentals/models/meal.dart';
-import 'package:flutter_fundamentals/screens/meal_details.dart';
+import 'package:flutter_fundamentals/router/app_router.dart';
 import 'package:flutter_fundamentals/widgets/meal_item.dart';
-
+import 'package:go_router/go_router.dart';
 
 class MealsScreen extends StatelessWidget {
-  const MealsScreen({
-    super.key,
-    required this.meals,
-  });
+  const MealsScreen({super.key, required this.meals});
 
   final List<Meal> meals;
 
   void _selectMeal(BuildContext context, Meal meal) {
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (ctx) => MealDetailsScreen(meal: meal),
-      ),
-    );
+    context.pushNamed(AppPages.mealDetails.name, extra: meal);
   }
 
   @override
@@ -28,17 +21,21 @@ class MealsScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             Text(
-            'Uh oh ... nothing here!',
+              'Uh oh ... nothing here!',
               style: Theme.of(context).textTheme.headlineLarge!.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface,
-                  ),
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
             ),
             const SizedBox(height: 16),
-            Text('Start adding some meals or check your settings.',
-            textAlign: TextAlign.center,
+            Text(
+              'Start adding some meals!',
+              textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.bodyLarge!.copyWith(
-                    color: Theme.of(context).colorScheme.onSurface.withValues(alpha: .8),
-                  ),),
+                color: Theme.of(
+                  context,
+                ).colorScheme.onSurface.withValues(alpha: 0.8),
+              ),
+            ),
           ],
         ),
       );

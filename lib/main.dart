@@ -2,12 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_fundamentals/cubits/favorites_cubit.dart';
 import 'package:flutter_fundamentals/cubits/filrers_cubit/filters_cubit.dart';
-import 'package:flutter_fundamentals/cubits/nav_cubit.dart';
+import 'package:flutter_fundamentals/cubits/meals_cubit/meals_cubit.dart';
 import 'package:flutter_fundamentals/cubits/theme_cubit/theme_cubit.dart';
 import 'package:flutter_fundamentals/cubits/theme_cubit/theme_state.dart';
-import 'package:flutter_fundamentals/services/meals_api.dart';
+import 'package:flutter_fundamentals/router/app_router.dart';
 import 'package:flutter_fundamentals/theme/app_themes.dart';
-import 'package:flutter_fundamentals/screens/tabs.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -15,15 +14,13 @@ void main() async {
   final themeCubit = ThemeCubit();
   await themeCubit.loadTheme();
 
-  MealsApi().fetchAndLogFirstMeal();
-
   runApp(
     MultiBlocProvider(
       providers: [
         BlocProvider(create: (context) => themeCubit),
         BlocProvider(create: (context) => FavoritesCubit()),
-        BlocProvider(create: (context) => NavCubit()),
         BlocProvider(create: (context) => FiltersCubit()),
+        BlocProvider(create: (context) => MealsCubit()),
       ],
       child: const MeaslsApp(),
     ),
@@ -46,11 +43,11 @@ class MeaslsApp extends StatelessWidget {
             ),
           );
         }
-        return MaterialApp(
+        return MaterialApp.router(
           theme: AppThemes.lightTheme,
           darkTheme: AppThemes.darkTheme,
           themeMode: themeMode.themeMode,
-          home: const TabsScreen(),
+          routerConfig: appRouter,
         );
       },
     );

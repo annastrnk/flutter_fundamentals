@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_fundamentals/cubits/nav_cubit.dart';
-import 'package:flutter_fundamentals/screens/filters.dart';
+import 'package:flutter_fundamentals/router/app_router.dart';
 import 'package:flutter_fundamentals/widgets/drawer/drawer_header_widget.dart';
 import 'package:flutter_fundamentals/widgets/drawer/drawer_item.dart';
 import 'package:flutter_fundamentals/widgets/drawer/theme_switch.dart';
+import 'package:go_router/go_router.dart';
 
 class MainDrawer extends StatelessWidget {
   const MainDrawer({super.key});
@@ -20,18 +19,16 @@ class MainDrawer extends StatelessWidget {
             icon: Icons.restaurant,
             title: 'Meals',
             onTap: () {
-              Navigator.of(context).pop();
-              context.read<NavCubit>().updateIndex(1);
+              context.pop();
+              context.go(AppPages.meals.path);
             },
           ),
           DrawerItem(
             icon: Icons.settings,
             title: 'Filters',
             onTap: () {
-              Navigator.of(context).pop();
-              Navigator.of(context).push(
-                MaterialPageRoute(builder: (ctx) => const FiltersScreen()),
-              );
+              context.pop();
+              context.pushNamed(AppPages.filters.name);
             },
           ),
         ],

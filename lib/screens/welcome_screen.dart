@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fundamentals/router/app_router.dart';
 import 'package:flutter_fundamentals/widgets/action_button.dart';
 import 'package:flutter_fundamentals/widgets/info_section.dart';
+import 'package:go_router/go_router.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class WelcomeScreen extends StatelessWidget {
-  const WelcomeScreen({super.key, required this.onTapExplore});
-
-  final VoidCallback onTapExplore;
+  const WelcomeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +47,9 @@ class WelcomeScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 40),
                 ActionButton(
-                  onTapExplore: onTapExplore, 
+                  onTapExplore: (){
+                    context.go(AppPages.meals.path);
+                  }, 
                   text: 'Explore Meals'
                 ),
               ],
