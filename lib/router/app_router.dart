@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_fundamentals/cubits/categories_screen_key_cubit.dart';
 import 'package:flutter_fundamentals/models/meal.dart';
 import 'package:flutter_fundamentals/screens/add_meal_screen.dart';
+import 'package:flutter_fundamentals/screens/categories.dart';
 import 'package:flutter_fundamentals/screens/filters.dart';
 import 'package:flutter_fundamentals/screens/meal_details.dart';
+import 'package:flutter_fundamentals/screens/statistics_screen.dart';
 import 'package:flutter_fundamentals/screens/tabs.dart';
 import 'package:flutter_fundamentals/screens/welcome_screen.dart';
 import 'package:flutter_fundamentals/widgets/tabs/favorites_tab.dart';
@@ -17,7 +21,9 @@ enum AppPages {
   favorites('/favorites'),
   mealDetails('/meal-details'),
   addMeal('/add-meal'),
-  filters('/filters');
+  filters('/filters'),
+  categories('/categories'),
+  statistic('/statistic');
 
   const AppPages(this.path);
   final String path;
@@ -42,8 +48,22 @@ final appRouter = GoRouter(
         StatefulShellBranch(
           routes: [
             GoRoute(
+              path: AppPages.categories.path,
+              builder: (context, state) => BlocBuilder<CategoriesScreenKeyCubit, int>(
+                builder: (context, key) => CategoriesScreen(key: ValueKey(key)),
+              ),
+            ),
+          ],
+        ),
+        StatefulShellBranch(
+          routes: [
+            GoRoute(
               path: AppPages.meals.path,
-              builder: (context, state) => const MealsTab(),
+              name: AppPages.meals.name,
+              builder: (context, state) {
+                final categoryId = state.extra as String?;
+                return  MealsTab(categoryId:categoryId);
+              } 
             ),
           ],
         ),
@@ -79,5 +99,10 @@ final appRouter = GoRouter(
       parentNavigatorKey: _rootNavigatorKey,
       builder: (context, state) => const FiltersScreen(),
     ),
+    GoRoute(
+  path: AppPages.statistic.path,
+  name: AppPages.statistic.name,
+  builder: (context, state) => const StatisticsScreen(),
+),
   ],
 );

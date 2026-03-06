@@ -7,7 +7,8 @@ import 'package:flutter_fundamentals/cubits/meals_cubit/meals_state.dart';
 import 'package:flutter_fundamentals/screens/meals.dart';
 
 class MealsTab extends StatelessWidget {
-  const MealsTab({super.key});
+  const MealsTab({super.key, required this.categoryId});
+  final String? categoryId;
 
   @override
   Widget build(BuildContext context) {
@@ -30,6 +31,10 @@ class MealsTab extends StatelessWidget {
             if (mealsState is MealsLoaded) {
               final allMeals = mealsState.meals;
               final filteredMeals = allMeals.where((meal) {
+                if (categoryId != null &&
+                    !meal.categories.contains(categoryId)) {
+                  return false;
+                }
                 if (currentMap[Filter.glutenFree]! && !meal.isGlutenFree) {
                   return false;
                 }

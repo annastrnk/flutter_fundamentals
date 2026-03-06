@@ -9,6 +9,7 @@ class Meal {
   final bool isLactoseFree;
   final bool isVegetarian;
   final bool isVegan;
+  final List<String> categories;
 
   Meal({
     required this.id,
@@ -21,6 +22,7 @@ class Meal {
     required this.isLactoseFree,
     required this.isVegetarian,
     required this.isVegan,
+    required this.categories
   });
 
   factory Meal.fromJson(Map<String, dynamic> json) {
@@ -35,6 +37,7 @@ class Meal {
       isLactoseFree: json['isLactoseFree'] ?? false,
       isVegetarian: json['isVegetarian'] ?? false,
       isVegan: json['isVegan'] ?? false,
+      categories: List<String>.from(json['categories'] ?? []),
     );
   }
 

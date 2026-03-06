@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_fundamentals/cubits/categories_cubit/categories_cubit.dart';
+import 'package:flutter_fundamentals/cubits/categories_screen_key_cubit.dart';
 import 'package:flutter_fundamentals/cubits/favorites_cubit.dart';
 import 'package:flutter_fundamentals/cubits/filrers_cubit/filters_cubit.dart';
 import 'package:flutter_fundamentals/cubits/meals_cubit/meals_cubit.dart';
@@ -21,6 +23,8 @@ void main() async {
         BlocProvider(create: (context) => FavoritesCubit()),
         BlocProvider(create: (context) => FiltersCubit()),
         BlocProvider(create: (context) => MealsCubit()),
+        BlocProvider(create: (context) => CategoriesCubit()..loadCategories(context)),
+        BlocProvider(create: (context) => CategoriesScreenKeyCubit()),
       ],
       child: const MeaslsApp(),
     ),

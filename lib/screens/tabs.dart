@@ -15,8 +15,10 @@ class TabsScreen extends StatelessWidget {
       case 0:
         return 'Welcome';
       case 1:
-        return 'All Tasty Meals';
+        return 'Categories' ;
       case 2:
+        return 'All Tasty Meals';
+        case 3:
         return 'Your Favorites';
       default:
         return 'Meals App';
